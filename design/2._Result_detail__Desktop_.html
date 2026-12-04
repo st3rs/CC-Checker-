@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Result detail — CardCheck</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1f7df881fb2b3250===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ground': '#F5F7FA',
+        'panel': '#FFFFFF',
+        'elevated': '#EEF2F7',
+        'border': '#D8E0EB',
+        'text': '#0B1C30',
+        'muted': '#505F76',
+        'accent': '#0058BE',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#D8E2FF',
+        'on-accent-container': '#001A42',
+        'pass': '#006E2D',
+        'on-pass': '#FFFFFF',
+        'pass-container': '#DCFCE7',
+        'on-pass-container': '#002109',
+        'fail': '#BF0715',
+        'on-fail': '#FFFFFF',
+        'fail-container': '#FEE2E2',
+        'on-fail-container': '#690005',
+        'warn': '#904D00',
+        'on-warn': '#FFFFFF',
+        'warn-container': '#FFEDE3',
+        'on-warn-container': '#2F1500',
+      },
+      borderRadius: {
+        'DEFAULT': '6px',
+        'sm': '4px',
+        'md': '6px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-strong': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-input': ['18px', { lineHeight: '24px', letterSpacing: '1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-ground text-text font-body">
+  <div class="min-h-screen flex flex-col bg-ground">
+    <header class="bg-panel border-b border-border">
+      <div class="max-w-7xl mx-auto px-lg sm:px-xl h-14 sm:h-16 flex items-center justify-between gap-sm sm:gap-lg">
+        <div class="flex items-center gap-md shrink-0">
+          <span class="font-title text-title-sm text-text" data-design-text-token="title-sm">CardCheck</span>
+          <span class="hidden sm:inline-flex px-sm py-xs rounded bg-elevated border border-border font-label text-label-md text-muted" data-design-text-token="label-md">Local only</span>
+        </div>
+        <nav aria-label="Primary navigation" class="flex items-center gap-xs min-w-0">
+          <a href="../check/Check.html" aria-current="page" class="inline-flex items-center min-h-11 px-xs sm:px-md rounded bg-elevated border border-border text-text font-body text-body-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">
+            <span data-design-text-token="body-strong">Check</span>
+          </a>
+          <a href="../bulk/Bulk.html" class="inline-flex items-center min-h-11 px-xs sm:px-md rounded text-muted font-body text-body-strong hover:text-text transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">
+            <span data-design-text-token="body-strong">Bulk</span>
+          </a>
+          <a href="../generate/Generate.html" class="inline-flex items-center min-h-11 px-xs sm:px-md rounded text-muted font-body text-body-strong hover:text-text transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">
+            <span data-design-text-token="body-strong">Generate</span>
+          </a>
+          <a href="../settings/Settings.html" class="inline-flex items-center min-h-11 px-xs sm:px-md rounded text-muted font-body text-body-strong hover:text-text transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">
+            <span data-design-text-token="body-strong">Settings</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 px-lg sm:px-xl py-lg sm:py-2xl">
+      <div class="w-full mx-auto flex flex-col gap-lg" style="max-width: 640px;">
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+          <div role="tablist" aria-label="Validation mode" class="grid grid-cols-3 gap-xs p-xs rounded bg-panel border border-border">
+            <button role="tab" type="button" aria-selected="true" class="min-h-11 px-sm sm:px-md rounded bg-elevated border border-border text-text font-body text-body-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">
+              <span data-design-text-token="body-strong">Single</span>
+            </button>
+            <a href="../bulk/Bulk.html" role="tab" aria-selected="false" class="inline-flex items-center justify-center min-h-11 px-sm sm:px-md rounded text-muted font-body text-body-strong hover:text-text transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">
+              <span data-design-text-token="body-strong">Bulk</span>
+            </a>
+            <a href="../generate/Generate.html" role="tab" aria-selected="false" class="inline-flex items-center justify-center min-h-11 px-sm sm:px-md rounded text-muted font-body text-body-strong hover:text-text transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">
+              <span data-design-text-token="body-strong">Generate</span>
+            </a>
+          </div>
+        </div>
+
+        <section class="rounded bg-panel border border-border p-lg flex flex-col gap-lg">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-muted">Card number</span>
+            <input type="text" inputmode="numeric" value="5500 0055 5555 5558" aria-invalid="true" class="w-full min-h-11 px-md py-sm rounded bg-ground border border-fail text-text font-mono text-mono-input tabular-nums focus:border-accent focus:outline focus:outline-2 focus:outline-accent focus:outline-offset-2 focus:ring-0">
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-md items-end">
+            <label data-component-id="input-field-expiry" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted">Expiry (MM/YY)</span>
+              <input type="text" inputmode="numeric" value="03/24" aria-invalid="true" class="w-full min-h-11 px-md py-sm rounded bg-ground border border-fail text-text font-mono text-mono-md tabular-nums focus:border-accent focus:outline focus:outline-2 focus:outline-accent focus:outline-offset-2 focus:ring-0">
+            </label>
+
+            <label data-component-id="input-field-cvv" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted">CVV</span>
+              <input type="text" inputmode="numeric" value="12" aria-invalid="true" class="w-full min-h-11 px-md py-sm rounded bg-ground border border-fail text-text font-mono text-mono-md tabular-nums focus:border-accent focus:outline focus:outline-2 focus:outline-accent focus:outline-offset-2 focus:ring-0">
+            </label>
+
+            <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="w-full min-h-11 px-lg rounded bg-elevated border border-border text-text font-body text-body-strong transition-colors duration-state-change ease-state-change hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">
+              <span data-design-text-token="body-strong">Clear</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="w-full rounded bg-fail-container border border-fail px-lg py-lg flex flex-col gap-sm">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <span class="font-title text-title-md text-fail" data-design-text-token="title-md">Validation failed — 3 structural errors</span>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-panel border border-border font-body text-body-strong text-text shrink-0" data-design-text-token="body-strong">
+              <svg width="26" height="16" viewBox="0 0 26 16" fill="none" aria-hidden="true"><rect width="26" height="16" rx="2" fill="#17202B" stroke="#1E2733"></rect><circle cx="10.5" cy="8" r="4.5" fill="#FF5C5C"></circle><circle cx="15.5" cy="8" r="4.5" fill="#F5A524" fill-opacity="0.85"></circle></svg>
+              <span>Mastercard</span>
+            </span>
+          </div>
+          <p class="font-body text-body-md text-on-fail-container text-pretty" data-design-text-token="body-md">
+            Fails: Luhn checksum, expiry date is in the past, and CVV digit count does not match Mastercard rules.
+          </p>
+        </div>
+
+        <section aria-label="Structural checklist" class="rounded bg-panel border border-border divide-y divide-border">
+          <div class="flex items-center justify-between gap-lg px-lg py-md">
+            <span class="font-body text-body-md text-text" data-design-text-token="body-md">Digits and length</span>
+            <div class="flex items-center gap-md">
+              <span class="font-mono text-mono-md text-muted tabular-nums" data-design-text-token="mono-md">16 digits</span>
+              <span class="font-body text-body-strong text-pass" data-design-text-token="body-strong">Pass</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-lg px-lg py-md">
+            <span class="font-body text-body-md text-text" data-design-text-token="body-md">Network</span>
+            <div class="flex items-center gap-md">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-elevated border border-border font-body text-body-strong text-text" data-design-text-token="body-strong">
+                <svg width="26" height="16" viewBox="0 0 26 16" fill="none" aria-hidden="true"><rect width="26" height="16" rx="2" fill="#17202B" stroke="#1E2733"></rect><circle cx="10.5" cy="8" r="4.5" fill="#FF5C5C"></circle><circle cx="15.5" cy="8" r="4.5" fill="#F5A524" fill-opacity="0.85"></circle></svg>
+                <span>Mastercard</span>
+              </span>
+              <span class="font-body text-body-strong text-pass" data-design-text-token="body-strong">Pass</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-lg px-lg py-md">
+            <span class="font-body text-body-md text-text" data-design-text-token="body-md">Length matches network</span>
+            <div class="flex items-center gap-md">
+              <span class="font-mono text-mono-md text-muted tabular-nums" data-design-text-token="mono-md">16 / 16</span>
+              <span class="font-body text-body-strong text-pass" data-design-text-token="body-strong">Pass</span>
+            </div>
+          </div>
+
+          <div class="border-l-4 border-l-fail bg-elevated px-lg py-md flex items-start justify-between gap-lg">
+            <div class="flex flex-col gap-xs">
+              <span class="font-body text-body-strong text-text" data-design-text-token="body-strong">Luhn</span>
+              <span class="font-label text-label-md text-fail" data-design-text-token="label-md">Fails: Luhn checksum (mod 10 remainder 9, expected 0)</span>
+            </div>
+            <span class="font-body text-body-strong text-fail shrink-0" data-design-text-token="body-strong">Fail</span>
+          </div>
+
+          <div class="border-l-4 border-l-fail bg-elevated px-lg py-md flex items-start justify-between gap-lg">
+            <div class="flex flex-col gap-xs">
+              <span class="font-body text-body-strong text-text" data-design-text-token="body-strong">Expiry</span>
+              <span class="font-label text-label-md text-fail" data-design-text-token="label-md">Card expired in 03/24</span>
+            </div>
+            <span class="font-body text-body-strong text-fail shrink-0" data-design-text-token="body-strong">Fail</span>
+          </div>
+
+          <div class="border-l-4 border-l-fail bg-elevated px-lg py-md flex items-start justify-between gap-lg">
+            <div class="flex flex-col gap-xs">
+              <span class="font-body text-body-strong text-text" data-design-text-token="body-strong">CVV</span>
+              <span class="font-label text-label-md text-fail" data-design-text-token="label-md">Expects 3 digits for Mastercard, got 2</span>
+            </div>
+            <span class="font-body text-body-strong text-fail shrink-0" data-design-text-token="body-strong">Fail</span>
+          </div>
+        </section>
+
+        <div class="rounded border border-dashed border-border bg-panel px-lg py-md flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <span class="font-label text-label-md text-muted" data-design-text-token="label-md">Formatted number</span>
+            <span class="font-mono text-mono-input text-text tabular-nums break-all" data-design-text-token="mono-input">5500 0055 5555 5558</span>
+          </div>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-11 px-lg rounded bg-elevated border border-border text-text font-body text-body-strong transition-colors duration-state-change ease-state-change hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 shrink-0">
+            <span data-design-text-token="body-strong">Copy</span>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

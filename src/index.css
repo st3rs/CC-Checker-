@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --cc-ground: #F5F7FA;
+  --cc-panel: #FFFFFF;
+  --cc-elevated: #EEF2F7;
+  --cc-border: #D8E0EB;
+  --cc-text: #0B1C30;
+  --cc-muted: #505F76;
+  --cc-accent: #0058BE;
+  --cc-on-accent: #FFFFFF;
+  --cc-accent-container: #D8E2FF;
+  --cc-on-accent-container: #001A42;
+  --cc-pass: #006E2D;
+  --cc-on-pass: #FFFFFF;
+  --cc-pass-container: #DCFCE7;
+  --cc-on-pass-container: #002109;
+  --cc-fail: #BF0715;
+  --cc-on-fail: #FFFFFF;
+  --cc-fail-container: #FEE2E2;
+  --cc-on-fail-container: #690005;
+  --cc-warn: #904D00;
+  --cc-on-warn: #FFFFFF;
+  --cc-warn-container: #FFEDE3;
+  --cc-on-warn-container: #2F1500;
+}
+
+.dark {
+  --cc-ground: #0B111A;
+  --cc-panel: #121A24;
+  --cc-elevated: #192330;
+  --cc-border: #263344;
+  --cc-text: #EDF2F7;
+  --cc-muted: #93A4BA;
+  --cc-accent: #4C8DFF;
+  --cc-on-accent: #071324;
+  --cc-accent-container: #152D4F;
+  --cc-on-accent-container: #D8E2FF;
+  --cc-pass: #35D07F;
+  --cc-on-pass: #042411;
+  --cc-pass-container: #0B2D1A;
+  --cc-on-pass-container: #B9F6D2;
+  --cc-fail: #FF6B74;
+  --cc-on-fail: #2E0407;
+  --cc-fail-container: #361217;
+  --cc-on-fail-container: #FFD6D9;
+  --cc-warn: #F5A524;
+  --cc-on-warn: #281700;
+  --cc-warn-container: #332009;
+  --cc-on-warn-container: #FFE3BD;
+}
+
+@theme {
+  --color-ground: var(--cc-ground);
+  --color-panel: var(--cc-panel);
+  --color-elevated: var(--cc-elevated);
+  --color-border: var(--cc-border);
+  --color-text: var(--cc-text);
+  --color-muted: var(--cc-muted);
+  --color-accent: var(--cc-accent);
+  --color-on-accent: var(--cc-on-accent);
+  --color-accent-container: var(--cc-accent-container);
+  --color-on-accent-container: var(--cc-on-accent-container);
+  --color-pass: var(--cc-pass);
+  --color-on-pass: var(--cc-on-pass);
+  --color-pass-container: var(--cc-pass-container);
+  --color-on-pass-container: var(--cc-on-pass-container);
+  --color-fail: var(--cc-fail);
+  --color-on-fail: var(--cc-on-fail);
+  --color-fail-container: var(--cc-fail-container);
+  --color-on-fail-container: var(--cc-on-fail-container);
+  --color-warn: var(--cc-warn);
+  --color-on-warn: var(--cc-on-warn);
+  --color-warn-container: var(--cc-warn-container);
+  --color-on-warn-container: var(--cc-on-warn-container);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-DEFAULT: 6px;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 48px;
+
+  --font-title: "Inter", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-label: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: -0.2px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: -0.1px;
+  --text-title-md--font-weight: 600;
+
+  --text-title-sm: 14px;
+  --text-title-sm--line-height: 20px;
+  --text-title-sm--letter-spacing: 0px;
+  --text-title-sm--font-weight: 600;
+
+  --text-body-md: 13px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-strong: 13px;
+  --text-body-strong--line-height: 20px;
+  --text-body-strong--letter-spacing: 0px;
+  --text-body-strong--font-weight: 500;
+
+  --text-label-md: 11px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0px;
+  --text-label-md--font-weight: 500;
+
+  --text-mono-input: 18px;
+  --text-mono-input--line-height: 24px;
+  --text-mono-input--letter-spacing: 1px;
+  --text-mono-input--font-weight: 500;
+
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 20px;
+  --text-mono-md--letter-spacing: 0px;
+  --text-mono-md--font-weight: 400;
+
+  --text-mono-sm: 11px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 0px;
+  --text-mono-sm--font-weight: 500;
+
+  --transition-duration-state-change: 100ms;
+  --transition-timing-function-state-change: ease-out;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "CardCheck",
+  "description": "Local-only payment card structure validator, bulk list checker, and Luhn test number generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

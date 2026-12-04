@@ -1,0 +1,372 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check — CardCheck</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1f7df881fb2b3250===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ground': '#F5F7FA',
+        'panel': '#FFFFFF',
+        'elevated': '#EEF2F7',
+        'border': '#D8E0EB',
+        'text': '#0B1C30',
+        'muted': '#505F76',
+        'accent': '#0058BE',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#D8E2FF',
+        'on-accent-container': '#001A42',
+        'pass': '#006E2D',
+        'on-pass': '#FFFFFF',
+        'pass-container': '#DCFCE7',
+        'on-pass-container': '#002109',
+        'fail': '#BF0715',
+        'on-fail': '#FFFFFF',
+        'fail-container': '#FEE2E2',
+        'on-fail-container': '#690005',
+        'warn': '#904D00',
+        'on-warn': '#FFFFFF',
+        'warn-container': '#FFEDE3',
+        'on-warn-container': '#2F1500',
+      },
+      borderRadius: {
+        'DEFAULT': '6px',
+        'sm': '4px',
+        'md': '6px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-strong': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-input': ['18px', { lineHeight: '24px', letterSpacing: '1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-ground text-text font-body">
+  <div class="min-h-screen flex flex-col bg-ground">
+    <header class="bg-panel border-b border-border">
+      <div class="max-w-7xl mx-auto px-lg sm:px-xl h-14 sm:h-16 flex items-center justify-between gap-sm sm:gap-lg">
+        <div class="flex items-center gap-md shrink-0">
+          <span class="font-title text-title-sm text-text" data-design-text-token="title-sm">CardCheck</span>
+          <span class="hidden sm:inline-flex px-sm py-xs rounded bg-elevated border border-border font-label text-label-md text-muted" data-design-text-token="label-md">Local only</span>
+        </div>
+        <nav aria-label="Primary navigation" class="flex items-center gap-xs min-w-0">
+          <a href="../check/Check.html" aria-current="page" class="inline-flex items-center min-h-11 px-xs sm:px-md rounded bg-elevated border border-border text-text font-body text-body-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">
+            <span data-design-text-token="body-strong">Check</span>
+          </a>
+          <a href="../bulk/Bulk.html" class="inline-flex items-center min-h-11 px-xs sm:px-md rounded text-muted font-body text-body-strong hover:text-text transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">
+            <span data-design-text-token="body-strong">Bulk</span>
+          </a>
+          <a href="../generate/Generate.html" class="inline-flex items-center min-h-11 px-xs sm:px-md rounded text-muted font-body text-body-strong hover:text-text transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">
+            <span data-design-text-token="body-strong">Generate</span>
+          </a>
+          <a href="../settings/Settings.html" class="inline-flex items-center min-h-11 px-xs sm:px-md rounded text-muted font-body text-body-strong hover:text-text transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">
+            <span data-design-text-token="body-strong">Settings</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 px-lg sm:px-xl py-lg sm:py-2xl">
+      <div class="w-full mx-auto flex flex-col gap-lg" style="max-width: 640px;">
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+          <div role="tablist" aria-label="Validation mode" class="grid grid-cols-3 gap-xs p-xs rounded bg-panel border border-border">
+            <button role="tab" type="button" aria-selected="true" class="min-h-11 px-sm sm:px-md rounded bg-elevated border border-border text-text font-body text-body-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">
+              <span data-design-text-token="body-strong">Single</span>
+            </button>
+            <a href="../bulk/Bulk.html" role="tab" aria-selected="false" class="inline-flex items-center justify-center min-h-11 px-sm sm:px-md rounded text-muted font-body text-body-strong hover:text-text transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">
+              <span data-design-text-token="body-strong">Bulk</span>
+            </a>
+            <a href="../generate/Generate.html" role="tab" aria-selected="false" class="inline-flex items-center justify-center min-h-11 px-sm sm:px-md rounded text-muted font-body text-body-strong hover:text-text transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">
+              <span data-design-text-token="body-strong">Generate</span>
+            </a>
+          </div>
+        </div>
+
+        <section class="rounded bg-panel border border-border p-lg flex flex-col gap-lg">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-muted">Card number</span>
+            <input id="card-number-input" type="text" inputmode="numeric" value="4111 1111 1111 1111" placeholder="4111 1111 1111 1111" class="w-full min-h-11 px-md py-sm rounded bg-ground border border-border text-text placeholder-muted font-mono text-mono-input tabular-nums focus:border-accent focus:outline focus:outline-2 focus:outline-accent focus:outline-offset-2 focus:ring-0">
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-md items-end">
+            <label data-component-id="input-field-expiry" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted">Expiry (MM/YY)</span>
+              <input id="expiry-input" type="text" inputmode="numeric" value="08/28" placeholder="MM/YY" class="w-full min-h-11 px-md py-sm rounded bg-ground border border-border text-text placeholder-muted font-mono text-mono-md tabular-nums focus:border-accent focus:outline focus:outline-2 focus:outline-accent focus:outline-offset-2 focus:ring-0">
+            </label>
+
+            <label data-component-id="input-field-cvv" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted">CVV</span>
+              <input id="cvv-input" type="text" inputmode="numeric" value="742" placeholder="3 or 4 digits" class="w-full min-h-11 px-md py-sm rounded bg-ground border border-border text-text placeholder-muted font-mono text-mono-md tabular-nums focus:border-accent focus:outline focus:outline-2 focus:outline-accent focus:outline-offset-2 focus:ring-0">
+            </label>
+
+            <button id="clear-btn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="w-full min-h-11 px-lg rounded bg-elevated border border-border text-text font-body text-body-strong transition-colors duration-state-change ease-state-change hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">
+              <span data-design-text-token="body-strong">Clear</span>
+            </button>
+          </div>
+        </section>
+
+        <div id="verdict-banner" class="rounded bg-pass-container border border-border border-l-4 border-l-pass px-lg py-md flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <span id="verdict-title" class="font-title text-title-sm text-pass" data-design-text-token="title-sm">Valid structure</span>
+            <span id="verdict-subtitle" class="font-body text-body-md text-on-pass-container" data-design-text-token="body-md">All 6 structural checks pass for Visa (16 digits).</span>
+          </div>
+          <span id="network-badge" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-panel border border-border font-body text-body-strong text-text shrink-0" data-design-text-token="body-strong">
+            <svg width="26" height="16" viewBox="0 0 26 16" fill="none" aria-hidden="true"><rect width="26" height="16" rx="2" fill="#17202B" stroke="#1E2733"></rect><path d="M5.5 4.5L8.2 11.5H10.1L12.8 4.5H10.9L9.2 9.4L7.4 4.5H5.5Z" fill="#4C8DFF"></path><path d="M13.6 4.5H15.4V11.5H13.6V4.5Z" fill="#4C8DFF"></path><path d="M16.6 10.9C17.2 11.3 18 11.6 18.9 11.6C20.4 11.6 21.4 10.8 21.4 9.5C21.4 8.4 20.6 7.8 19.3 7.4C18.5 7.1 18.1 6.9 18.1 6.4C18.1 6 18.5 5.7 19.2 5.7C19.8 5.7 20.4 5.9 20.8 6.1L21.2 4.8C20.7 4.6 20 4.4 19.2 4.4C17.7 4.4 16.5 5.2 16.5 6.5C16.5 7.6 17.4 8.2 18.7 8.6C19.5 8.9 19.8 9.1 19.8 9.6C19.8 10.1 19.4 10.4 18.6 10.4C17.9 10.4 17.2 10.1 16.7 9.8L16.6 10.9Z" fill="#4C8DFF"></path></svg>
+            <span>Visa</span>
+          </span>
+        </div>
+
+        <section aria-label="Structural checklist" class="rounded bg-panel border border-border divide-y divide-border">
+          <div class="flex items-center justify-between gap-lg px-lg py-md">
+            <span class="font-body text-body-md text-text" data-design-text-token="body-md">Digits and length</span>
+            <div class="flex items-center gap-md">
+              <span id="val-digits" class="font-mono text-mono-md text-muted tabular-nums" data-design-text-token="mono-md">16 digits</span>
+              <span id="status-digits" class="font-body text-body-strong text-pass" data-design-text-token="body-strong">Pass</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-lg px-lg py-md">
+            <span class="font-body text-body-md text-text" data-design-text-token="body-md">Network</span>
+            <div class="flex items-center gap-md">
+              <span id="val-network" class="inline-flex items-center gap-xs font-body text-body-md text-muted" data-design-text-token="body-md">
+                <svg width="26" height="16" viewBox="0 0 26 16" fill="none" aria-hidden="true"><rect width="26" height="16" rx="2" fill="#17202B" stroke="#1E2733"></rect><path d="M5.5 4.5L8.2 11.5H10.1L12.8 4.5H10.9L9.2 9.4L7.4 4.5H5.5Z" fill="#4C8DFF"></path><path d="M13.6 4.5H15.4V11.5H13.6V4.5Z" fill="#4C8DFF"></path><path d="M16.6 10.9C17.2 11.3 18 11.6 18.9 11.6C20.4 11.6 21.4 10.8 21.4 9.5C21.4 8.4 20.6 7.8 19.3 7.4C18.5 7.1 18.1 6.9 18.1 6.4C18.1 6 18.5 5.7 19.2 5.7C19.8 5.7 20.4 5.9 20.8 6.1L21.2 4.8C20.7 4.6 20 4.4 19.2 4.4C17.7 4.4 16.5 5.2 16.5 6.5C16.5 7.6 17.4 8.2 18.7 8.6C19.5 8.9 19.8 9.1 19.8 9.6C19.8 10.1 19.4 10.4 18.6 10.4C17.9 10.4 17.2 10.1 16.7 9.8L16.6 10.9Z" fill="#4C8DFF"></path></svg>
+                <span>Visa</span>
+              </span>
+              <span id="status-network" class="font-body text-body-strong text-pass" data-design-text-token="body-strong">Pass</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-lg px-lg py-md">
+            <span class="font-body text-body-md text-text" data-design-text-token="body-md">Length matches network</span>
+            <div class="flex items-center gap-md">
+              <span id="val-len-match" class="font-mono text-mono-md text-muted tabular-nums" data-design-text-token="mono-md">16 / 16</span>
+              <span id="status-len-match" class="font-body text-body-strong text-pass" data-design-text-token="body-strong">Pass</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-lg px-lg py-md">
+            <span class="font-body text-body-md text-text" data-design-text-token="body-md">Luhn</span>
+            <div class="flex items-center gap-md">
+              <span id="val-luhn" class="font-mono text-mono-md text-muted tabular-nums" data-design-text-token="mono-md">mod 10 = 0</span>
+              <span id="status-luhn" class="font-body text-body-strong text-pass" data-design-text-token="body-strong">Pass</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-lg px-lg py-md">
+            <span class="font-body text-body-md text-text" data-design-text-token="body-md">Expiry</span>
+            <div class="flex items-center gap-md">
+              <span id="val-expiry" class="font-mono text-mono-md text-muted tabular-nums" data-design-text-token="mono-md">08/28</span>
+              <span id="status-expiry" class="font-body text-body-strong text-pass" data-design-text-token="body-strong">Pass</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-lg px-lg py-md">
+            <span class="font-body text-body-md text-text" data-design-text-token="body-md">CVV</span>
+            <div class="flex items-center gap-md">
+              <span id="val-cvv" class="font-mono text-mono-md text-muted tabular-nums" data-design-text-token="mono-md">3 digits</span>
+              <span id="status-cvv" class="font-body text-body-strong text-pass" data-design-text-token="body-strong">Pass</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="rounded border border-dashed border-border bg-panel px-lg py-md flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <span class="font-label text-label-md text-muted" data-design-text-token="label-md">Formatted number</span>
+            <span id="formatted-output" class="font-mono text-mono-input text-text tabular-nums break-all" data-design-text-token="mono-input">4111 1111 1111 1111</span>
+          </div>
+          <button id="copy-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-11 px-lg rounded bg-elevated border border-border text-text font-body text-body-strong transition-colors duration-state-change ease-state-change hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 shrink-0">
+            <span id="copy-label" data-design-text-token="body-strong">Copy</span>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const cardEl = document.getElementById('card-number-input');
+      const expEl = document.getElementById('expiry-input');
+      const cvvEl = document.getElementById('cvv-input');
+      const clearBtn = document.getElementById('clear-btn');
+      const copyBtn = document.getElementById('copy-btn');
+      const copyLabel = document.getElementById('copy-label');
+      const formattedEl = document.getElementById('formatted-output');
+
+      const LOGOS = {
+        'Visa': '<svg width="26" height="16" viewBox="0 0 26 16" fill="none" aria-hidden="true"><rect width="26" height="16" rx="2" fill="#17202B" stroke="#1E2733"/><path d="M5.5 4.5L8.2 11.5H10.1L12.8 4.5H10.9L9.2 9.4L7.4 4.5H5.5Z" fill="#4C8DFF"/><path d="M13.6 4.5H15.4V11.5H13.6V4.5Z" fill="#4C8DFF"/><path d="M16.6 10.9C17.2 11.3 18 11.6 18.9 11.6C20.4 11.6 21.4 10.8 21.4 9.5C21.4 8.4 20.6 7.8 19.3 7.4C18.5 7.1 18.1 6.9 18.1 6.4C18.1 6 18.5 5.7 19.2 5.7C19.8 5.7 20.4 5.9 20.8 6.1L21.2 4.8C20.7 4.6 20 4.4 19.2 4.4C17.7 4.4 16.5 5.2 16.5 6.5C16.5 7.6 17.4 8.2 18.7 8.6C19.5 8.9 19.8 9.1 19.8 9.6C19.8 10.1 19.4 10.4 18.6 10.4C17.9 10.4 17.2 10.1 16.7 9.8L16.6 10.9Z" fill="#4C8DFF"/></svg>',
+        'Mastercard': '<svg width="26" height="16" viewBox="0 0 26 16" fill="none" aria-hidden="true"><rect width="26" height="16" rx="2" fill="#17202B" stroke="#1E2733"/><circle cx="10.5" cy="8" r="4.5" fill="#FF5C5C"/><circle cx="15.5" cy="8" r="4.5" fill="#F5A524" fill-opacity="0.85"/></svg>',
+        'American Express': '<svg width="26" height="16" viewBox="0 0 26 16" fill="none" aria-hidden="true"><rect width="26" height="16" rx="2" fill="#4C8DFF"/><path d="M4.5 11L6.3 5H8L9.8 11H8.4L8.1 9.8H6.2L5.9 11H4.5ZM6.5 8.6H7.8L7.15 6.3L6.5 8.6ZM10.8 11V5H12.5L13.7 8.6L14.9 5H16.6V11H15.3V6.9L14.1 10.4H13.3L12.1 6.9V11H10.8ZM17.8 11V5H21.6V6.2H19.1V7.4H21.4V8.5H19.1V9.8H21.7V11H17.8Z" fill="#0B0F14"/></svg>',
+        'JCB': '<svg width="26" height="16" viewBox="0 0 26 16" fill="none" aria-hidden="true"><rect width="26" height="16" rx="2" fill="#17202B" stroke="#1E2733"/><rect x="4" y="3" width="5" height="10" rx="1" fill="#4C8DFF"/><rect x="10.5" y="3" width="5" height="10" rx="1" fill="#FF5C5C"/><rect x="17" y="3" width="5" height="10" rx="1" fill="#35D07F"/></svg>',
+        'UnionPay': '<svg width="26" height="16" viewBox="0 0 26 16" fill="none" aria-hidden="true"><rect width="26" height="16" rx="2" fill="#17202B" stroke="#1E2733"/><path d="M4 13L6.5 3H10.5L8 13H4Z" fill="#FF5C5C"/><path d="M9.5 13L12 3H16L13.5 13H9.5Z" fill="#4C8DFF"/><path d="M15 13L17.5 3H21.5L19 13H15Z" fill="#35D07F"/></svg>'
+      };
+
+      function luhnCheck(num) {
+        let sum = 0;
+        let alt = false;
+        for (let i = num.length - 1; i >= 0; i--) {
+          let n = parseInt(num[i], 10);
+          if (alt) {
+            n *= 2;
+            if (n > 9) n -= 9;
+          }
+          sum += n;
+          alt = !alt;
+        }
+        return num.length > 0 && sum % 10 === 0;
+      }
+
+      function detectNetwork(digits) {
+        if (/^4/.test(digits)) return { name: 'Visa', lengths: [13, 16, 19], cvv: 3 };
+        if (/^(5[1-5]|222[1-9]|22[3-9]|2[3-6]|27[01]|2720)/.test(digits)) return { name: 'Mastercard', lengths: [16], cvv: 3 };
+        if (/^3[47]/.test(digits)) return { name: 'American Express', lengths: [15], cvv: 4 };
+        if (/^35(2[89]|[3-8]\d)/.test(digits)) return { name: 'JCB', lengths: [16], cvv: 3 };
+        if (/^62/.test(digits)) return { name: 'UnionPay', lengths: [16, 17, 18, 19], cvv: 3 };
+        if (/^(6011|65|64[4-9])/.test(digits)) return { name: 'Discover', lengths: [16], cvv: 3 };
+        return null;
+      }
+
+      function formatDigits(digits, net) {
+        if (!digits) return '—';
+        if (net && net.name === 'American Express') {
+          return digits.replace(/^(\d{0,4})(\d{0,6})(\d{0,5}).*/, (_, a, b, c) => [a, b, c].filter(Boolean).join(' '));
+        }
+        return digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+      }
+
+      function setStatus(id, state, text) {
+        const el = document.getElementById(id);
+        el.textContent = text;
+        el.className = 'font-body text-body-strong ' + (state === 'pass' ? 'text-pass' : state === 'fail' ? 'text-fail' : 'text-muted');
+      }
+
+      function evaluate() {
+        const digits = cardEl.value.replace(/\D/g, '').slice(0, 19);
+        const net = detectNetwork(digits);
+        formattedEl.textContent = formatDigits(digits, net);
+
+        if (!digits.length) {
+          document.getElementById('verdict-banner').className = 'rounded bg-panel border border-border border-l-4 border-l-muted px-lg py-md flex flex-wrap items-center justify-between gap-md';
+          document.getElementById('verdict-title').className = 'font-title text-title-sm text-text';
+          document.getElementById('verdict-title').textContent = 'Waiting for input';
+          document.getElementById('verdict-subtitle').className = 'font-body text-body-md text-muted';
+          document.getElementById('verdict-subtitle').textContent = 'Paste or type a card number to run local structural checks.';
+          document.getElementById('network-badge').textContent = 'Unknown';
+          ['val-digits', 'val-network', 'val-len-match', 'val-luhn', 'val-expiry', 'val-cvv'].forEach(id => {
+            document.getElementById(id).textContent = '—';
+          });
+          ['status-digits', 'status-network', 'status-len-match', 'status-luhn', 'status-expiry', 'status-cvv'].forEach(id => {
+            setStatus(id, 'dash', '—');
+          });
+          return;
+        }
+
+        document.getElementById('val-digits').textContent = digits.length + ' digits';
+        setStatus('status-digits', digits.length >= 13 ? 'pass' : 'dash', digits.length >= 13 ? 'Pass' : '—');
+        document.getElementById('val-network').innerHTML = net ? ((LOGOS[net.name] || '') + '<span>' + net.name + '</span>') : 'Unrecognized';
+        document.getElementById('network-badge').innerHTML = net ? ((LOGOS[net.name] || '') + '<span>' + net.name + '</span>') : 'Unknown';
+        setStatus('status-network', net ? 'pass' : 'fail', net ? 'Pass' : 'Fail');
+
+        const lenOk = net ? net.lengths.includes(digits.length) : false;
+        document.getElementById('val-len-match').textContent = net ? digits.length + ' / ' + net.lengths[0] : digits.length + ' digits';
+        setStatus('status-len-match', lenOk ? 'pass' : 'dash', lenOk ? 'Pass' : '—');
+
+        const luhnOk = lenOk && luhnCheck(digits);
+        document.getElementById('val-luhn').textContent = lenOk ? (luhnOk ? 'mod 10 = 0' : 'Fails: Luhn checksum') : '—';
+        setStatus('status-luhn', lenOk ? (luhnOk ? 'pass' : 'fail') : 'dash', lenOk ? (luhnOk ? 'Pass' : 'Fail') : '—');
+
+        const exp = expEl.value.trim();
+        const expMatch = /^(\d{2})\/(\d{2})$/.exec(exp);
+        let expOk = false;
+        if (expMatch) {
+          const m = parseInt(expMatch[1], 10);
+          const y = 2000 + parseInt(expMatch[2], 10);
+          expOk = m >= 1 && m <= 12 && (y > 2026 || (y === 2026 && m >= 12));
+        }
+        document.getElementById('val-expiry').textContent = exp || '—';
+        setStatus('status-expiry', exp ? (expOk ? 'pass' : 'fail') : 'dash', exp ? (expOk ? 'Pass' : 'Fail') : '—');
+
+        const cvv = cvvEl.value.replace(/\D/g, '');
+        const reqCvv = net ? net.cvv : 3;
+        const cvvOk = cvv.length === reqCvv;
+        document.getElementById('val-cvv').textContent = cvv ? cvv.length + ' digits' : '—';
+        setStatus('status-cvv', cvv ? (cvvOk ? 'pass' : 'fail') : 'dash', cvv ? (cvvOk ? 'Pass' : 'Fail') : '—');
+
+        const allPass = lenOk && luhnOk && expOk && cvvOk;
+        const banner = document.getElementById('verdict-banner');
+        const vTitle = document.getElementById('verdict-title');
+        const vSub = document.getElementById('verdict-subtitle');
+        if (allPass) {
+          banner.className = 'rounded bg-pass-container border border-border border-l-4 border-l-pass px-lg py-md flex flex-wrap items-center justify-between gap-md';
+          vTitle.className = 'font-title text-title-sm text-pass';
+          vTitle.textContent = 'Valid structure';
+          vSub.className = 'font-body text-body-md text-on-pass-container';
+          vSub.textContent = 'All 6 structural checks pass for ' + net.name + ' (' + digits.length + ' digits).';
+        } else {
+          banner.className = 'rounded bg-fail-container border border-border border-l-4 border-l-fail px-lg py-md flex flex-wrap items-center justify-between gap-md';
+          vTitle.className = 'font-title text-title-sm text-fail';
+          vTitle.textContent = 'Incomplete or failed';
+          vSub.className = 'font-body text-body-md text-on-fail-container';
+          vSub.textContent = 'Check highlighted rows below.';
+        }
+      }
+
+      [cardEl, expEl, cvvEl].forEach(el => el.addEventListener('input', evaluate));
+      clearBtn.addEventListener('click', () => {
+        cardEl.value = '';
+        expEl.value = '';
+        cvvEl.value = '';
+        evaluate();
+      });
+      copyBtn.addEventListener('click', () => {
+        if (navigator.clipboard && formattedEl.textContent !== '—') {
+          navigator.clipboard.writeText(formattedEl.textContent).catch(() => {});
+          copyLabel.textContent = 'Copied';
+          setTimeout(() => { copyLabel.textContent = 'Copy'; }, 1200);
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
