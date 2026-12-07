@@ -58,6 +58,13 @@ export default function App() {
     }
   };
 
+  const handleToggleTheme = () => {
+    setSettings((prev) => ({
+      ...prev,
+      theme: prev.theme === 'dark' ? 'light' : 'dark',
+    }));
+  };
+
   const handleInspectBulkRow = (row: BulkCardRow) => {
     setCardNumber(row.formattedNumber === '—' ? row.rawNumber : row.formattedNumber);
     setExpiry(row.expiry === '—' ? '' : row.expiry);
@@ -94,13 +101,15 @@ export default function App() {
     <div
       className={
         isBulkFullResults
-          ? 'h-screen flex flex-col bg-ground overflow-hidden text-text font-body'
-          : 'min-h-screen flex flex-col bg-ground text-text font-body'
+          ? 'h-screen flex flex-col bg-ground cc-canvas-bg overflow-hidden text-text font-body'
+          : 'min-h-screen flex flex-col bg-ground cc-canvas-bg text-text font-body'
       }
     >
       <Header
         activeSection={section}
         onNavigate={handleNavigate}
+        theme={settings.theme}
+        onToggleTheme={handleToggleTheme}
         fullWidth={section === 'bulk'}
         sticky={isBulkFullResults}
       />
@@ -143,7 +152,7 @@ export default function App() {
         <GenerateView
           onSelectMode={handleNavigate}
           onInspectGenerated={handleInspectGenerated}
-          onSendToBulk={handleSendAllToBulk => handleSendToBulk(handleSendAllToBulk)}
+          onSendToBulk={handleSendToBulk}
           settings={settings}
         />
       )}
