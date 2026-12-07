@@ -99,9 +99,9 @@ export const GenerateView: React.FC<GenerateViewProps> = ({
   };
 
   return (
-    <main className="flex-1 px-lg sm:px-xl py-xl sm:py-2xl">
-      <div className="max-w-5xl mx-auto flex flex-col gap-xl">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-md">
+    <main className="flex-1 px-4 sm:px-6 py-6 sm:py-8">
+      <div className="max-w-5xl mx-auto flex flex-col gap-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div className="flex flex-col gap-1">
             <h1 className="font-title text-title-lg text-text text-balance">
               Test sequence generator
@@ -113,9 +113,9 @@ export const GenerateView: React.FC<GenerateViewProps> = ({
           <ModeTabs activeMode="generate" onSelectMode={onSelectMode} />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[400px_minmax(0,1fr)] gap-xl items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[400px_minmax(0,1fr)] gap-6 items-start">
           {/* Left rail: Configuration */}
-          <section className="rounded-lg bg-panel border border-border cc-surface p-lg sm:p-xl flex flex-col gap-lg">
+          <section className="rounded-lg bg-panel border border-border cc-surface p-4 sm:p-6 flex flex-col gap-4">
             <div className="flex flex-col gap-2">
               <span className="font-label text-label-md text-muted">Network</span>
               <div className="grid grid-cols-2 gap-2">
@@ -141,13 +141,13 @@ export const GenerateView: React.FC<GenerateViewProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-md">
+            <div className="grid grid-cols-2 gap-3">
               <label className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-muted">Length</span>
                 <select
                   value={length}
                   onChange={(e) => setLength(Number(e.target.value))}
-                  className="w-full min-h-11 px-md py-sm rounded bg-ground border border-border text-text font-mono text-mono-md tabular-nums focus:bg-panel focus:border-accent focus:outline focus:outline-2 focus:outline-accent/30 focus:ring-0"
+                  className="w-full min-h-11 px-3 py-2 rounded bg-ground border border-border text-text font-mono text-mono-md tabular-nums focus:bg-panel focus:border-accent focus:outline focus:outline-2 focus:outline-accent/30 focus:ring-0"
                 >
                   {selectedSpec.lengths.map((len) => (
                     <option key={len} value={len}>
@@ -162,7 +162,7 @@ export const GenerateView: React.FC<GenerateViewProps> = ({
                 <select
                   value={count}
                   onChange={(e) => setCount(Number(e.target.value))}
-                  className="w-full min-h-11 px-md py-sm rounded bg-ground border border-border text-text font-mono text-mono-md tabular-nums focus:bg-panel focus:border-accent focus:outline focus:outline-2 focus:outline-accent/30 focus:ring-0"
+                  className="w-full min-h-11 px-3 py-2 rounded bg-ground border border-border text-text font-mono text-mono-md tabular-nums focus:bg-panel focus:border-accent focus:outline focus:outline-2 focus:outline-accent/30 focus:ring-0"
                 >
                   {QUANTITIES.map((q) => (
                     <option key={q} value={q}>
@@ -181,7 +181,7 @@ export const GenerateView: React.FC<GenerateViewProps> = ({
                 value={prefix}
                 onChange={(e) => setPrefix(e.target.value.replace(/\D/g, '').slice(0, 8))}
                 placeholder={selectedSpec.defaultPrefix}
-                className="w-full min-h-11 px-md py-sm rounded bg-ground border border-border text-text placeholder-muted font-mono text-mono-md tabular-nums focus:bg-panel focus:border-accent focus:outline focus:outline-2 focus:outline-accent/30 focus:ring-0"
+                className="w-full min-h-11 px-3 py-2 rounded bg-ground border border-border text-text placeholder-muted font-mono text-mono-md tabular-nums focus:bg-panel focus:border-accent focus:outline focus:outline-2 focus:outline-accent/30 focus:ring-0"
               />
             </label>
 
@@ -200,7 +200,7 @@ export const GenerateView: React.FC<GenerateViewProps> = ({
             <button
               type="button"
               onClick={handleGenerate}
-              className="w-full inline-flex items-center justify-center gap-2 min-h-11 px-lg rounded bg-accent hover:bg-accent-hover text-on-accent font-body text-body-strong whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+              className="w-full inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded bg-accent hover:bg-accent-hover text-on-accent font-body text-body-strong whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
             >
               <RefreshCw className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Generate sequences</span>
@@ -208,9 +208,9 @@ export const GenerateView: React.FC<GenerateViewProps> = ({
           </section>
 
           {/* Right column: Generated output */}
-          <div className="flex flex-col gap-md">
-            <div className="rounded-lg bg-pass-container border border-pass-border px-lg py-md flex flex-wrap items-center justify-between gap-md">
-              <div className="flex items-start gap-md">
+          <div className="flex flex-col gap-3">
+            <div className="rounded-lg bg-pass-container border border-pass-border px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-pass shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="flex flex-col gap-0.5">
                   <span className="font-title text-title-sm text-pass">
@@ -255,9 +255,9 @@ export const GenerateView: React.FC<GenerateViewProps> = ({
               {cards.map((card, idx) => (
                 <div
                   key={card.id}
-                  className="flex flex-wrap items-center justify-between gap-md px-lg py-3 hover:bg-elevated/75 transition-colors duration-state-change ease-state-change"
+                  className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 hover:bg-elevated/75 transition-colors duration-state-change ease-state-change"
                 >
-                  <div className="flex items-center gap-md min-w-0">
+                  <div className="flex items-center gap-3 min-w-0">
                     <span className="font-mono text-mono-sm text-muted tabular-nums w-6 shrink-0">
                       {String(idx + 1).padStart(2, '0')}
                     </span>

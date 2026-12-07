@@ -35,7 +35,7 @@ export const Header: React.FC<HeaderProps> = ({
     >
       <div
         className={`${
-          fullWidth ? 'w-full px-lg sm:px-3xl' : 'max-w-5xl mx-auto px-lg sm:px-xl'
+          fullWidth ? 'w-full px-4 sm:px-12' : 'max-w-5xl mx-auto px-4 sm:px-6'
         } h-15 sm:h-16 flex items-center justify-between gap-4 sm:gap-8`}
       >
         <button

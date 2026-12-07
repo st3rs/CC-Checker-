@@ -164,6 +164,18 @@ export default function App() {
           onResetAll={handleResetAll}
         />
       )}
+
+      <footer className="shrink-0 border-t border-border bg-panel/70">
+        <div
+          className={`${
+            section === 'bulk' ? 'w-full px-4 sm:px-12' : 'max-w-5xl mx-auto px-4 sm:px-6'
+          } py-4 flex items-center justify-center`}
+        >
+          <p className="font-label text-label-md text-muted">
+            Powered by <span className="font-semibold text-text">ST3R</span>
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }

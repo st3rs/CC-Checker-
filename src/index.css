@@ -94,14 +94,6 @@
   --radius-lg: 12px;
   --radius-DEFAULT: 8px;
 
-  --spacing-xs: 4px;
-  --spacing-sm: 8px;
-  --spacing-md: 12px;
-  --spacing-lg: 16px;
-  --spacing-xl: 24px;
-  --spacing-2xl: 32px;
-  --spacing-3xl: 48px;
-
   --font-title: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-label: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;

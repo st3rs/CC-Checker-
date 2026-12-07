@@ -209,10 +209,10 @@ export const CheckView: React.FC<CheckViewProps> = ({
   ];
 
   return (
-    <main className="flex-1 px-lg sm:px-xl py-xl sm:py-2xl">
-      <div className="max-w-5xl mx-auto flex flex-col gap-xl">
+    <main className="flex-1 px-4 sm:px-6 py-6 sm:py-8">
+      <div className="max-w-5xl mx-auto flex flex-col gap-6">
         {/* Top page header & mode switcher */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-md">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div className="flex flex-col gap-1">
             <h1 className="font-title text-title-lg text-text text-balance">
               Card structure inspector
@@ -225,10 +225,10 @@ export const CheckView: React.FC<CheckViewProps> = ({
         </div>
 
         {/* Main 2-column workspace */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_370px] gap-xl items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_370px] gap-6 items-start">
           {/* Left column: Input + Verdict + 6-point checklist */}
-          <div className="flex flex-col gap-lg">
-            <section className="rounded-lg bg-panel border border-border cc-surface p-lg sm:p-xl flex flex-col gap-lg">
+          <div className="flex flex-col gap-4">
+            <section className="rounded-lg bg-panel border border-border cc-surface p-4 sm:p-6 flex flex-col gap-4">
               <label className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-muted">Card number</span>
                 <input
@@ -239,13 +239,13 @@ export const CheckView: React.FC<CheckViewProps> = ({
                   onChange={handleNumberInput}
                   placeholder="4111 1111 1111 1111"
                   aria-invalid={result.invalidFields.number || undefined}
-                  className={`w-full min-h-12 px-md py-sm rounded bg-ground border text-text placeholder-muted font-mono text-mono-input tabular-nums transition-colors duration-state-change focus:bg-panel focus:border-accent focus:outline focus:outline-2 focus:outline-accent/30 focus:ring-0 ${
+                  className={`w-full min-h-12 px-3 py-2 rounded bg-ground border text-text placeholder-muted font-mono text-mono-input tabular-nums transition-colors duration-state-change focus:bg-panel focus:border-accent focus:outline focus:outline-2 focus:outline-accent/30 focus:ring-0 ${
                     result.invalidFields.number ? 'border-fail' : 'border-border'
                   }`}
                 />
               </label>
 
-              <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-md items-end">
+              <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-3 items-end">
                 <label className="flex flex-col gap-1.5">
                   <span className="font-label text-label-md text-muted">Expiry (MM/YY)</span>
                   <input
@@ -256,7 +256,7 @@ export const CheckView: React.FC<CheckViewProps> = ({
                     onChange={handleExpiryInput}
                     placeholder="MM/YY"
                     aria-invalid={result.invalidFields.expiry || undefined}
-                    className={`w-full min-h-11 px-md py-sm rounded bg-ground border text-text placeholder-muted font-mono text-mono-md tabular-nums transition-colors duration-state-change focus:bg-panel focus:border-accent focus:outline focus:outline-2 focus:outline-accent/30 focus:ring-0 ${
+                    className={`w-full min-h-11 px-3 py-2 rounded bg-ground border text-text placeholder-muted font-mono text-mono-md tabular-nums transition-colors duration-state-change focus:bg-panel focus:border-accent focus:outline focus:outline-2 focus:outline-accent/30 focus:ring-0 ${
                       result.invalidFields.expiry ? 'border-fail' : 'border-border'
                     }`}
                   />
@@ -272,7 +272,7 @@ export const CheckView: React.FC<CheckViewProps> = ({
                     onChange={handleCvvInput}
                     placeholder="3 or 4 digits"
                     aria-invalid={result.invalidFields.cvv || undefined}
-                    className={`w-full min-h-11 px-md py-sm rounded bg-ground border text-text placeholder-muted font-mono text-mono-md tabular-nums transition-colors duration-state-change focus:bg-panel focus:border-accent focus:outline focus:outline-2 focus:outline-accent/30 focus:ring-0 ${
+                    className={`w-full min-h-11 px-3 py-2 rounded bg-ground border text-text placeholder-muted font-mono text-mono-md tabular-nums transition-colors duration-state-change focus:bg-panel focus:border-accent focus:outline focus:outline-2 focus:outline-accent/30 focus:ring-0 ${
                       result.invalidFields.cvv ? 'border-fail' : 'border-border'
                     }`}
                   />
@@ -282,7 +282,7 @@ export const CheckView: React.FC<CheckViewProps> = ({
                   id="clear-btn"
                   type="button"
                   onClick={onClear}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-11 px-lg rounded bg-elevated border border-border text-text font-body text-body-strong whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change hover:border-border-strong hover:bg-panel focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 rounded bg-elevated border border-border text-text font-body text-body-strong whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change hover:border-border-strong hover:bg-panel focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
                 >
                   <RotateCcw className="w-3.5 h-3.5 text-muted shrink-0" aria-hidden="true" />
                   <span>Clear</span>
@@ -292,7 +292,7 @@ export const CheckView: React.FC<CheckViewProps> = ({
 
             {/* Verdict Callout */}
             {result.verdict === 'waiting' && (
-              <div className="rounded-lg bg-panel border border-border px-lg py-md flex items-start gap-md">
+              <div className="rounded-lg bg-panel border border-border px-4 py-3 flex items-start gap-3">
                 <MinusCircle className="w-5 h-5 text-muted shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="flex flex-col gap-0.5">
                   <span className="font-title text-title-sm text-text">Waiting for input</span>
@@ -302,8 +302,8 @@ export const CheckView: React.FC<CheckViewProps> = ({
             )}
 
             {result.verdict === 'valid' && (
-              <div className="rounded-lg bg-pass-container border border-pass-border px-lg py-md flex items-start justify-between gap-md">
-                <div className="flex items-start gap-md">
+              <div className="rounded-lg bg-pass-container border border-pass-border px-4 py-3 flex items-start justify-between gap-3">
+                <div className="flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-pass shrink-0 mt-0.5" aria-hidden="true" />
                   <div className="flex flex-col gap-0.5">
                     <span className="font-title text-title-sm text-pass">Valid structure</span>
@@ -322,9 +322,9 @@ export const CheckView: React.FC<CheckViewProps> = ({
             )}
 
             {result.verdict === 'failed' && (
-              <div className="rounded-lg bg-fail-container border border-fail-border px-lg py-md flex flex-col gap-1.5">
-                <div className="flex items-start justify-between gap-md">
-                  <div className="flex items-start gap-md">
+              <div className="rounded-lg bg-fail-container border border-fail-border px-4 py-3 flex flex-col gap-1.5">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-start gap-3">
                     <AlertCircle className="w-5 h-5 text-fail shrink-0 mt-0.5" aria-hidden="true" />
                     <div className="flex flex-col gap-0.5">
                       <span className="font-title text-title-sm text-fail">
@@ -356,7 +356,7 @@ export const CheckView: React.FC<CheckViewProps> = ({
                 return (
                   <div
                     key={row.key}
-                    className={`px-lg py-3.5 flex items-start sm:items-center justify-between gap-lg transition-colors duration-state-change ${
+                    className={`px-4 py-3.5 flex items-start sm:items-center justify-between gap-4 transition-colors duration-state-change ${
                       isFail ? 'bg-fail-container/50' : ''
                     }`}
                   >
@@ -375,7 +375,7 @@ export const CheckView: React.FC<CheckViewProps> = ({
                       )}
                     </div>
 
-                    <div className="flex items-center gap-lg shrink-0">
+                    <div className="flex items-center gap-4 shrink-0">
                       {!isFail && row.value}
                       <StatusIndicator status={row.status} />
                     </div>
@@ -386,7 +386,7 @@ export const CheckView: React.FC<CheckViewProps> = ({
           </div>
 
           {/* Right column: Live Card Preview + Formatted Copy + Quick Samples */}
-          <aside className="flex flex-col gap-lg lg:sticky lg:top-24">
+          <aside className="flex flex-col gap-4 lg:sticky lg:top-24">
             <CardPreview
               formattedNumber={displayFormatted}
               expiry={expiry}
@@ -395,7 +395,7 @@ export const CheckView: React.FC<CheckViewProps> = ({
               verdict={result.verdict}
             />
 
-            <div className="rounded-lg border border-border bg-panel cc-surface px-lg py-md flex items-center justify-between gap-md">
+            <div className="rounded-lg border border-border bg-panel cc-surface px-4 py-3 flex items-center justify-between gap-3">
               <div className="flex flex-col gap-0.5 min-w-0">
                 <span className="font-label text-label-md text-muted">Formatted sequence</span>
                 <span className="font-mono text-[15px] font-medium text-text tabular-nums truncate">
@@ -407,7 +407,7 @@ export const CheckView: React.FC<CheckViewProps> = ({
                 type="button"
                 onClick={handleCopy}
                 disabled={result.formattedNumber === '—'}
-                className="inline-flex items-center gap-1.5 min-h-10 px-md rounded bg-elevated border border-border text-text font-body text-body-strong whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change hover:border-border-strong hover:bg-panel disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+                className="inline-flex items-center gap-1.5 min-h-10 px-3 rounded bg-elevated border border-border text-text font-body text-body-strong whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change hover:border-border-strong hover:bg-panel disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
               >
                 {copied ? (
                   <Check className="w-3.5 h-3.5 text-pass shrink-0" aria-hidden="true" />

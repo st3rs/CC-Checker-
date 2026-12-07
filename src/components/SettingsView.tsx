@@ -18,7 +18,7 @@ interface ToggleRowProps {
 const ToggleRow: React.FC<ToggleRowProps> = ({ title, description, checked, onChange }) => {
   const labelId = `toggle-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   return (
-    <div className="flex items-center justify-between gap-lg px-lg py-4">
+    <div className="flex items-center justify-between gap-4 px-4 py-4">
       <div className="flex flex-col gap-0.5">
         <span id={labelId} className="font-body text-body-strong text-text">
           {title}
@@ -58,8 +58,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   };
 
   return (
-    <main className="flex-1 px-lg sm:px-xl py-xl sm:py-2xl">
-      <div className="max-w-3xl mx-auto flex flex-col gap-xl">
+    <main className="flex-1 px-4 sm:px-6 py-6 sm:py-8">
+      <div className="max-w-3xl mx-auto flex flex-col gap-6">
         <div className="flex flex-col gap-1">
           <h1 className="font-title text-title-lg text-text text-balance">Settings</h1>
           <p className="font-body text-body-md text-muted">
@@ -71,11 +71,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           aria-label="Validation rules"
           className="rounded-lg bg-panel border border-border cc-surface divide-y divide-border overflow-hidden"
         >
-          <div className="px-lg py-3 bg-elevated">
+          <div className="px-4 py-3 bg-elevated">
             <span className="font-title text-title-sm text-text">Validation rules</span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-md px-lg py-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4">
             <div className="flex flex-col gap-0.5">
               <span className="font-body text-body-strong text-text">Reference date (MM/YY)</span>
               <span className="font-body text-body-md text-muted">
@@ -88,7 +88,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               value={settings.referenceMonthYear}
               onChange={(e) => updateField('referenceMonthYear', e.target.value.slice(0, 5))}
               placeholder="12/26"
-              className="w-24 min-h-10 px-md py-xs rounded bg-ground border border-border text-text font-mono text-mono-md tabular-nums text-center focus:bg-panel focus:border-accent focus:outline focus:outline-2 focus:outline-accent/30 focus:ring-0"
+              className="w-24 min-h-10 px-3 py-1 rounded bg-ground border border-border text-text font-mono text-mono-md tabular-nums text-center focus:bg-panel focus:border-accent focus:outline focus:outline-2 focus:outline-accent/30 focus:ring-0"
             />
           </div>
 
@@ -125,7 +125,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           aria-label="Formatting and display"
           className="rounded-lg bg-panel border border-border cc-surface divide-y divide-border overflow-hidden"
         >
-          <div className="px-lg py-3 bg-elevated">
+          <div className="px-4 py-3 bg-elevated">
             <span className="font-title text-title-sm text-text">Formatting &amp; display</span>
           </div>
 
@@ -143,7 +143,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             onChange={(val) => updateField('maskMiddleDigits', val)}
           />
 
-          <div className="flex flex-wrap items-center justify-between gap-md px-lg py-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4">
             <div className="flex flex-col gap-0.5">
               <span className="font-body text-body-strong text-text">Appearance</span>
               <span className="font-body text-body-md text-muted">
@@ -186,7 +186,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
         </section>
 
-        <div className="rounded-lg bg-panel border border-border cc-surface px-lg py-4 flex flex-wrap items-center justify-between gap-md">
+        <div className="rounded-lg bg-panel border border-border cc-surface px-4 py-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-col gap-0.5">
             <span className="font-body text-body-strong text-text">Reset local state</span>
             <span className="font-body text-body-md text-muted">

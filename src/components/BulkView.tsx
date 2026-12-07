@@ -203,13 +203,13 @@ export const BulkView: React.FC<BulkViewProps> = ({
 
   if (bulkMode === 'results') {
     return (
-      <main className="flex-1 min-h-0 w-full px-lg sm:px-3xl py-lg sm:py-xl flex flex-col gap-lg">
-        <div className="shrink-0 flex flex-col xl:flex-row xl:items-center justify-between gap-md">
-          <div className="flex flex-wrap items-center gap-sm">
+      <main className="flex-1 min-h-0 w-full px-4 sm:px-12 py-4 sm:py-6 flex flex-col gap-4">
+        <div className="shrink-0 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => onBulkModeChange('editor')}
-              className="inline-flex items-center gap-1.5 min-h-11 px-md rounded bg-panel border border-border text-text font-body text-body-strong whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change hover:border-border-strong hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+              className="inline-flex items-center gap-1.5 min-h-11 px-3 rounded bg-panel border border-border text-text font-body text-body-strong whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change hover:border-border-strong hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
             >
               <ArrowLeft className="w-4 h-4 text-muted shrink-0" aria-hidden="true" />
               <span>Edit list</span>
@@ -259,8 +259,8 @@ export const BulkView: React.FC<BulkViewProps> = ({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between xl:justify-end gap-lg">
-            <div className="flex flex-wrap items-center gap-md font-mono text-mono-md tabular-nums">
+          <div className="flex flex-wrap items-center justify-between xl:justify-end gap-4">
+            <div className="flex flex-wrap items-center gap-3 font-mono text-mono-md tabular-nums">
               <span className="text-pass">{counts.valid} valid</span>
               <span className="text-border-strong" aria-hidden="true">·</span>
               <span className="text-muted">{counts.incomplete} incomplete</span>
@@ -300,7 +300,7 @@ export const BulkView: React.FC<BulkViewProps> = ({
                 <div
                   role="dialog"
                   aria-label="CSV export options"
-                  className="absolute right-0 top-full mt-2 w-72 rounded-lg bg-panel border border-border p-lg cc-surface z-30 flex flex-col gap-md"
+                  className="absolute right-0 top-full mt-2 w-72 rounded-lg bg-panel border border-border p-4 cc-surface z-30 flex flex-col gap-3"
                 >
                   <div className="flex flex-col gap-0.5">
                     <span className="font-title text-title-sm text-text">Export formatted CSV</span>
@@ -314,7 +314,7 @@ export const BulkView: React.FC<BulkViewProps> = ({
                     <select
                       value={exportScope}
                       onChange={(e) => setExportScope(e.target.value as ExportScope)}
-                      className="w-full min-h-10 px-md py-xs rounded bg-ground border border-border text-text font-body text-body-md focus:border-accent focus:outline focus:outline-2 focus:outline-accent/30 focus:ring-0"
+                      className="w-full min-h-10 px-3 py-1 rounded bg-ground border border-border text-text font-body text-body-md focus:border-accent focus:outline focus:outline-2 focus:outline-accent/30 focus:ring-0"
                     >
                       <option value="current">Current filter ({filteredRows.length})</option>
                       <option value="all">All evaluated ({counts.total})</option>
@@ -382,34 +382,34 @@ export const BulkView: React.FC<BulkViewProps> = ({
           <table className="w-full border-collapse text-left">
             <thead className="bg-elevated border-b border-border sticky top-0 z-10">
               <tr className="h-11">
-                <th scope="col" className="px-lg py-0 h-11 align-middle font-label text-label-md text-muted w-14">
+                <th scope="col" className="px-4 py-0 h-11 align-middle font-label text-label-md text-muted w-14">
                   #
                 </th>
-                <th scope="col" className="px-lg py-0 h-11 align-middle font-label text-label-md text-muted">
+                <th scope="col" className="px-4 py-0 h-11 align-middle font-label text-label-md text-muted">
                   Card number
                 </th>
-                <th scope="col" className="px-lg py-0 h-11 align-middle font-label text-label-md text-muted">
+                <th scope="col" className="px-4 py-0 h-11 align-middle font-label text-label-md text-muted">
                   Network
                 </th>
-                <th scope="col" className="px-lg py-0 h-11 align-middle font-label text-label-md text-muted">
+                <th scope="col" className="px-4 py-0 h-11 align-middle font-label text-label-md text-muted">
                   Expiry
                 </th>
-                <th scope="col" className="px-lg py-0 h-11 align-middle font-label text-label-md text-muted">
+                <th scope="col" className="px-4 py-0 h-11 align-middle font-label text-label-md text-muted">
                   CVV
                 </th>
                 <th
                   scope="col"
-                  className="px-lg py-0 h-11 align-middle font-label text-label-md text-muted text-right"
+                  className="px-4 py-0 h-11 align-middle font-label text-label-md text-muted text-right"
                 >
                   Verdict
                 </th>
-                <th scope="col" className="px-md py-0 h-11 w-10" aria-label="Inspect" />
+                <th scope="col" className="px-3 py-0 h-11 w-10" aria-label="Inspect" />
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
               {filteredRows.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-lg py-2xl text-center font-body text-body-md text-muted">
+                  <td colSpan={7} className="px-4 py-8 text-center font-body text-body-md text-muted">
                     No cards match this filter.
                   </td>
                 </tr>
@@ -421,20 +421,20 @@ export const BulkView: React.FC<BulkViewProps> = ({
                     className="group h-11 hover:bg-elevated/80 cursor-pointer transition-colors duration-state-change ease-state-change"
                     title="Inspect full structural detail"
                   >
-                    <td className="px-lg py-0 h-11 align-middle font-mono text-mono-md text-muted tabular-nums">
+                    <td className="px-4 py-0 h-11 align-middle font-mono text-mono-md text-muted tabular-nums">
                       {row.indexLabel}
                     </td>
-                    <td className="px-lg py-0 h-11 align-middle font-mono text-mono-md text-text tabular-nums whitespace-nowrap">
+                    <td className="px-4 py-0 h-11 align-middle font-mono text-mono-md text-text tabular-nums whitespace-nowrap">
                       {row.displayNumber}
                     </td>
-                    <td className="px-lg py-0 h-11 align-middle font-body text-body-md text-text whitespace-nowrap">
+                    <td className="px-4 py-0 h-11 align-middle font-body text-body-md text-text whitespace-nowrap">
                       <span className="inline-flex items-center gap-2">
                         {row.network !== 'Unknown' && <NetworkLogo network={row.network} />}
                         <span>{row.network}</span>
                       </span>
                     </td>
                     <td
-                      className={`px-lg py-0 h-11 align-middle font-mono text-mono-md tabular-nums ${
+                      className={`px-4 py-0 h-11 align-middle font-mono text-mono-md tabular-nums ${
                         row.expiry === '—'
                           ? 'text-muted'
                           : row.expiryInvalid
@@ -445,7 +445,7 @@ export const BulkView: React.FC<BulkViewProps> = ({
                       {row.expiry}
                     </td>
                     <td
-                      className={`px-lg py-0 h-11 align-middle font-mono text-mono-md tabular-nums ${
+                      className={`px-4 py-0 h-11 align-middle font-mono text-mono-md tabular-nums ${
                         row.cvv === '—'
                           ? 'text-muted'
                           : row.cvvInvalid
@@ -455,10 +455,10 @@ export const BulkView: React.FC<BulkViewProps> = ({
                     >
                       {row.cvv}
                     </td>
-                    <td className="px-lg py-0 h-11 align-middle text-right">
+                    <td className="px-4 py-0 h-11 align-middle text-right">
                       <VerdictCell verdict={row.verdict} />
                     </td>
-                    <td className="px-md py-0 h-11 align-middle text-right">
+                    <td className="px-3 py-0 h-11 align-middle text-right">
                       <ArrowUpRight
                         className="w-4 h-4 text-muted opacity-0 group-hover:opacity-100 transition-opacity duration-state-change inline-block"
                         aria-hidden="true"
@@ -475,8 +475,8 @@ export const BulkView: React.FC<BulkViewProps> = ({
   }
 
   return (
-    <main className="flex-1 w-full px-lg sm:px-3xl py-xl flex flex-col gap-xl max-w-[1440px] mx-auto">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-md">
+    <main className="flex-1 w-full px-4 sm:px-12 py-6 flex flex-col gap-6 max-w-[1440px] mx-auto">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
           <h1 className="font-title text-title-lg text-text text-balance">Bulk list validator</h1>
           <p className="font-body text-body-md text-muted">
@@ -486,7 +486,7 @@ export const BulkView: React.FC<BulkViewProps> = ({
         <ModeTabs activeMode="bulk" onSelectMode={onSelectMode} />
       </div>
 
-      <section className="rounded-lg bg-panel border border-border cc-surface p-lg sm:p-xl flex flex-col gap-md">
+      <section className="rounded-lg bg-panel border border-border cc-surface p-4 sm:p-6 flex flex-col gap-3">
         <label className="flex flex-col gap-1.5">
           <span className="font-label text-label-md text-muted">
             Paste card list (number|expiry|cvv, one per line)
@@ -496,12 +496,12 @@ export const BulkView: React.FC<BulkViewProps> = ({
             value={bulkText}
             onChange={(e) => onBulkTextChange(e.target.value)}
             placeholder={`4111 1111 1111 1111|08/28|742\n5500 0055 5555 5559|11/27|319\n3782 822463 10005|05/29|8431`}
-            className="w-full p-md rounded bg-ground border border-border text-text placeholder-muted font-mono text-mono-md leading-relaxed tabular-nums transition-colors duration-state-change focus:bg-panel focus:border-accent focus:outline focus:outline-2 focus:outline-accent/30 focus:ring-0"
+            className="w-full p-3 rounded bg-ground border border-border text-text placeholder-muted font-mono text-mono-md leading-relaxed tabular-nums transition-colors duration-state-change focus:bg-panel focus:border-accent focus:outline focus:outline-2 focus:outline-accent/30 focus:ring-0"
           />
         </label>
 
-        <div className="flex flex-wrap items-center justify-between gap-md pt-1">
-          <div className="flex flex-wrap items-center gap-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => onCheckList()}
@@ -545,7 +545,7 @@ export const BulkView: React.FC<BulkViewProps> = ({
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-sm">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={handleLoad40Sample}
@@ -568,26 +568,26 @@ export const BulkView: React.FC<BulkViewProps> = ({
       </section>
 
       {/* Summary metrics strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-md">
-        <div className="rounded-lg bg-panel border border-border cc-surface px-lg py-md flex flex-col gap-1">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="rounded-lg bg-panel border border-border cc-surface px-4 py-3 flex flex-col gap-1">
           <span className="font-label text-label-md text-muted">Valid</span>
           <span className="font-mono text-[22px] leading-tight font-semibold text-pass tabular-nums">
             {counts.valid}
           </span>
         </div>
-        <div className="rounded-lg bg-panel border border-border cc-surface px-lg py-md flex flex-col gap-1">
+        <div className="rounded-lg bg-panel border border-border cc-surface px-4 py-3 flex flex-col gap-1">
           <span className="font-label text-label-md text-muted">Incomplete</span>
           <span className="font-mono text-[22px] leading-tight font-semibold text-muted tabular-nums">
             {counts.incomplete}
           </span>
         </div>
-        <div className="rounded-lg bg-panel border border-border cc-surface px-lg py-md flex flex-col gap-1">
+        <div className="rounded-lg bg-panel border border-border cc-surface px-4 py-3 flex flex-col gap-1">
           <span className="font-label text-label-md text-muted">Failed</span>
           <span className="font-mono text-[22px] leading-tight font-semibold text-fail tabular-nums">
             {counts.failed}
           </span>
         </div>
-        <div className="rounded-lg bg-panel border border-border cc-surface px-lg py-md flex flex-col gap-1">
+        <div className="rounded-lg bg-panel border border-border cc-surface px-4 py-3 flex flex-col gap-1">
           <span className="font-label text-label-md text-muted">Total evaluated</span>
           <span className="font-mono text-[22px] leading-tight font-semibold text-text tabular-nums">
             {counts.total}
@@ -600,34 +600,34 @@ export const BulkView: React.FC<BulkViewProps> = ({
         <table className="w-full border-collapse text-left">
           <thead className="bg-elevated border-b border-border">
             <tr>
-              <th scope="col" className="px-lg py-3 font-label text-label-md text-muted w-14">
+              <th scope="col" className="px-4 py-3 font-label text-label-md text-muted w-14">
                 #
               </th>
-              <th scope="col" className="px-lg py-3 font-label text-label-md text-muted">
+              <th scope="col" className="px-4 py-3 font-label text-label-md text-muted">
                 Card number
               </th>
-              <th scope="col" className="px-lg py-3 font-label text-label-md text-muted">
+              <th scope="col" className="px-4 py-3 font-label text-label-md text-muted">
                 Network
               </th>
-              <th scope="col" className="px-lg py-3 font-label text-label-md text-muted">
+              <th scope="col" className="px-4 py-3 font-label text-label-md text-muted">
                 Expiry
               </th>
-              <th scope="col" className="px-lg py-3 font-label text-label-md text-muted">
+              <th scope="col" className="px-4 py-3 font-label text-label-md text-muted">
                 CVV
               </th>
               <th
                 scope="col"
-                className="px-lg py-3 font-label text-label-md text-muted text-right"
+                className="px-4 py-3 font-label text-label-md text-muted text-right"
               >
                 Verdict
               </th>
-              <th scope="col" className="px-md py-3 w-10" aria-label="Inspect" />
+              <th scope="col" className="px-3 py-3 w-10" aria-label="Inspect" />
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-lg py-2xl text-center font-body text-body-md text-muted">
+                <td colSpan={7} className="px-4 py-8 text-center font-body text-body-md text-muted">
                   Paste card lines above and click Check list to run local structural validation.
                 </td>
               </tr>
@@ -639,20 +639,20 @@ export const BulkView: React.FC<BulkViewProps> = ({
                   className="group hover:bg-elevated/80 cursor-pointer transition-colors duration-state-change ease-state-change"
                   title="Inspect full structural detail"
                 >
-                  <td className="px-lg py-3.5 font-mono text-mono-md text-muted tabular-nums">
+                  <td className="px-4 py-3.5 font-mono text-mono-md text-muted tabular-nums">
                     {row.indexLabel}
                   </td>
-                  <td className="px-lg py-3.5 font-mono text-mono-md text-text tabular-nums whitespace-nowrap">
+                  <td className="px-4 py-3.5 font-mono text-mono-md text-text tabular-nums whitespace-nowrap">
                     {row.displayNumber}
                   </td>
-                  <td className="px-lg py-3.5 font-body text-body-md text-text whitespace-nowrap">
+                  <td className="px-4 py-3.5 font-body text-body-md text-text whitespace-nowrap">
                     <span className="inline-flex items-center gap-2">
                       {row.network !== 'Unknown' && <NetworkLogo network={row.network} />}
                       <span>{row.network}</span>
                     </span>
                   </td>
                   <td
-                    className={`px-lg py-3.5 font-mono text-mono-md tabular-nums ${
+                    className={`px-4 py-3.5 font-mono text-mono-md tabular-nums ${
                       row.expiry === '—'
                         ? 'text-muted'
                         : row.expiryInvalid
@@ -663,7 +663,7 @@ export const BulkView: React.FC<BulkViewProps> = ({
                     {row.expiry}
                   </td>
                   <td
-                    className={`px-lg py-3.5 font-mono text-mono-md tabular-nums ${
+                    className={`px-4 py-3.5 font-mono text-mono-md tabular-nums ${
                       row.cvv === '—'
                         ? 'text-muted'
                         : row.cvvInvalid
@@ -673,10 +673,10 @@ export const BulkView: React.FC<BulkViewProps> = ({
                   >
                     {row.cvv}
                   </td>
-                  <td className="px-lg py-3.5 text-right">
+                  <td className="px-4 py-3.5 text-right">
                     <VerdictCell verdict={row.verdict} />
                   </td>
-                  <td className="px-md py-3.5 text-right">
+                  <td className="px-3 py-3.5 text-right">
                     <ArrowUpRight
                       className="w-4 h-4 text-muted opacity-0 group-hover:opacity-100 transition-opacity duration-state-change inline-block"
                       aria-hidden="true"
